@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Mitt Akvarium</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #0f1f2e;
+            color: white;
+        }
+
+        header {
+            background: #132f44;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1d3b53;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            background: #245173;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .detail {
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #245173;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>Mitt Akvarium</header>
+
+<div id="mainView" class="grid"></div>
+
+<div id="detailView" class="detail" style="display:none;"></div>
+
+<script>
+const species = [
+    {
+        name: "Clownfisk",
+        latin: "Amphiprion ocellaris",
+        info: "Fredlig och tålig fisk.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/3/32/Amphiprion_ocellaris.jpg"
+    },
+    {
+        name: "Blå kirurg",
+        latin: "Paracanthurus hepatus",
+        info: "Behöver gott om simutrymme.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/1/13/Paracanthurus_hepatus.jpg"
+    }
+];
+
+const mainView = document.getElementById("mainView");
+const detailView = document.getElementById("detailView");
+
+function showList() {
+    detailView.style.display = "none";
+    mainView.style.display = "grid";
+    mainView.innerHTML = "";
+
+    species.forEach((fish, index) => {
+        mainView.innerHTML += `
+            <div class="card" onclick="showDetail(${index})">
+                <img src="${fish.image}">
+                <h3>${fish.name}</h3>
+            </div>
+        `;
+    });
+}
+
+function showDetail(index) {
+    const fish = species[index];
+    mainView.style.display = "none";
+    detailView.style.display = "block";
+    detailView.innerHTML = `
+        <button onclick="showList()">← Tillbaka</button>
+        <h2>${fish.name}</h2>
+        <h3><i>${fish.latin}</i></h3>
+        <img src="${fish.image}">
+        <p>${fish.info}</p>
+    `;
+}
+
+showList();
+</script>
+
+</body>
+</html>
